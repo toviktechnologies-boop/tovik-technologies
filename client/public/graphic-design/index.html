@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORME Studio | Graphic Design & Branding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #2868e8;
+  --light: #edf4ff;
+  --ink: #17243b;
+  --muted: #71809a;
+  --white: #fff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+a { text-decoration: none; color: inherit; }
+button { font: inherit; cursor: pointer; }
+.container { width: min(1160px, 90%); margin: auto; }
+header {
+  height: 82px; display: flex; align-items: center;
+  border-bottom: 1px solid #edf0f5; background: #fff;
+}
+.nav { display:flex; justify-content:space-between; align-items:center; }
+.logo { font-size: 25px; font-weight: 700; letter-spacing: 3px; }
+.logo span { color: var(--blue); }
+.nav-links { display:flex; gap:30px; align-items:center; font-size:13px; font-weight:600; }
+.nav-links a:hover { color:var(--blue); }
+.nav-cta { background:var(--blue); color:white; padding:13px 20px; border-radius:7px; }
+.hero {
+  padding: 90px 0 75px;
+  background: linear-gradient(115deg,#f4f8ff,#fff 65%);
+  overflow:hidden;
+}
+.hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:55px; align-items:center; }
+.eyebrow { color:var(--blue); text-transform:uppercase; letter-spacing:3px; font-size:11px; font-weight:700; }
+h1 { font-family:'Playfair Display',serif; font-size:clamp(45px,6vw,76px); line-height:1.06; margin:20px 0; }
+h1 span { color:var(--blue); }
+.hero p { color:var(--muted); line-height:1.9; max-width:490px; font-size:15px; }
+.hero-actions { display:flex; gap:13px; margin-top:30px; flex-wrap:wrap; }
+.btn { display:inline-block; padding:15px 22px; border-radius:7px; font-weight:700; font-size:13px; }
+.btn-primary { background:var(--blue); color:white; }
+.btn-outline { border:1px solid #d7e1f2; color:var(--ink); }
+.hero-art {
+  min-height:420px; position:relative; display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(circle,#dce9ff 0,#f3f7ff 55%,transparent 72%);
+}
+.poster {
+  width:230px; height:310px; background:#173c79; color:white;
+  padding:25px; position:absolute; transform:rotate(-10deg);
+  box-shadow:0 25px 50px #193c772e;
+  display:flex; flex-direction:column; justify-content:space-between;
+}
+.poster small { letter-spacing:3px; font-size:9px; }
+.poster strong { font-family:'Playfair Display'; font-size:38px; line-height:1.05; }
+.poster span { font-size:10px; letter-spacing:2px; }
+.card-stack {
+  width:245px; height:155px; background:white; position:absolute;
+  right:0; bottom:25px; transform:rotate(9deg);
+  box-shadow:0 20px 45px #183b762b; padding:24px;
+  display:flex; flex-direction:column; justify-content:space-between;
+  border:1px solid #edf1f7;
+}
+.card-stack b { font-size:21px; letter-spacing:3px; }
+.card-stack small { color:var(--muted); font-size:9px; letter-spacing:1px; }
+.card-stack i { color:var(--blue); font-style:normal; font-size:11px; }
+.section { padding:85px 0; }
+.section-heading { text-align:center; max-width:650px; margin:0 auto 42px; }
+.section-heading h2 { font:600 clamp(32px,4vw,46px) 'Playfair Display',serif; margin:13px 0; }
+.section-heading p { color:var(--muted); line-height:1.8; font-size:14px; }
+.filters { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:35px; }
+.filter {
+  border:1px solid #dfe7f3; background:white; color:#52617a;
+  padding:10px 17px; border-radius:30px; font-size:12px; font-weight:700;
+}
+.filter.active,.filter:hover { background:var(--blue); color:white; border-color:var(--blue); }
+.design-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.design-card {
+  border:1px solid #edf0f5; border-radius:13px; overflow:hidden;
+  background:white; transition:.25s;
+}
+.design-card:hover { transform:translateY(-6px); box-shadow:0 18px 40px #1d3f7515; }
+.design-preview { height:245px; display:flex; justify-content:center; align-items:center; padding:25px; overflow:hidden; }
+.design-info { padding:20px 21px 23px; }
+.design-info h3 { font-size:16px; margin-bottom:7px; }
+.design-info p { color:var(--muted); font-size:12px; line-height:1.7; }
+.tag { display:inline-block; color:var(--blue); font-size:10px; font-weight:700; margin-top:12px; text-transform:uppercase; letter-spacing:1px; }
+.business-card {
+  width:235px; height:140px; padding:19px; box-shadow:0 13px 25px #0002;
+  display:flex; flex-direction:column; justify-content:space-between;
+}
+.business-card h4 { font-size:19px; letter-spacing:2px; }
+.business-card small { font-size:8px; letter-spacing:1px; }
+.business-card p { font-size:8px; line-height:1.8; }
+.bc-blue { background:#193f7c; color:white; transform:rotate(-5deg); }
+.bc-white { background:#fff; color:#193f7c; border:1px solid #e3e8f0; transform:rotate(5deg); }
+.bc-black { background:#20252d; color:#fff; transform:rotate(-3deg); }
+.brochure {
+  width:180px; height:210px; box-shadow:0 14px 25px #0002;
+  padding:20px; display:flex; flex-direction:column; justify-content:space-between;
+}
+.brochure h4 { font:600 24px 'Playfair Display'; }
+.brochure p { font-size:8px; line-height:1.7; }
+.bro-blue { background:#dceaff; color:#173b75; transform:rotate(-5deg); }
+.bro-orange { background:#f2a36c; color:#482c1e; transform:rotate(5deg); }
+.bro-dark { background:#263b36; color:#fff; transform:rotate(-3deg); }
+.logo-sheet {
+  width:230px; height:155px; background:white; box-shadow:0 12px 28px #0002;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px;
+}
+.logo-symbol { width:49px; height:49px; border:5px solid var(--blue); transform:rotate(45deg); display:grid; place-items:center; }
+.logo-symbol span { transform:rotate(-45deg); font-weight:700; font-size:18px; }
+.logo-sheet strong { letter-spacing:4px; font-size:17px; }
+.logo-sheet small { color:var(--muted); letter-spacing:2px; font-size:8px; }
+.brand-section { background:#f5f8ff; }
+.brand-grid { display:grid; grid-template-columns:1fr 1fr; gap:55px; align-items:center; }
+.brand-grid h2 { font:600 43px 'Playfair Display'; margin:15px 0; }
+.brand-grid p { color:var(--muted); line-height:1.9; font-size:14px; }
+.brand-palette { display:flex; gap:12px; margin-top:25px; }
+.swatch { width:55px; height:55px; border-radius:12px; box-shadow:0 6px 15px #0001; }
+.brand-board { background:white; border-radius:18px; padding:25px; box-shadow:0 18px 45px #1d3f7512; }
+.board-top { display:flex; justify-content:space-between; align-items:center; padding-bottom:20px; border-bottom:1px solid #edf0f5; }
+.board-top strong { letter-spacing:3px; font-size:19px; }
+.board-top span { color:var(--blue); font-size:10px; }
+.board-colors { display:flex; gap:10px; margin:22px 0; }
+.board-colors div { flex:1; height:100px; border-radius:9px; }
+.board-type { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.board-type div { background:#f4f7fc; padding:17px; border-radius:9px; }
+.board-type small { color:var(--muted); font-size:9px; }
+.board-type h3 { font:600 21px 'Playfair Display'; margin-top:8px; }
+.process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.process { padding:24px; border:1px solid #edf0f5; border-radius:12px; }
+.process span { color:var(--blue); font-size:12px; font-weight:700; }
+.process h3 { margin:16px 0 9px; font-size:16px; }
+.process p { color:var(--muted); font-size:12px; line-height:1.8; }
+.cta { background:linear-gradient(110deg,#1e55ba,#397df2); color:white; padding:65px 0; text-align:center; }
+.cta h2 { font:600 clamp(30px,4vw,43px) 'Playfair Display'; margin-bottom:15px; }
+.cta p { color:#e1ebff; font-size:14px; line-height:1.8; }
+.cta .btn { background:white; color:#2059bd; margin-top:24px; }
+footer { padding:27px 0; text-align:center; color:var(--muted); font-size:11px; }
+footer strong { color:var(--blue); }
+@media(max-width:800px) {
+ .hero-grid,.brand-grid { grid-template-columns:1fr; }
+ .hero { padding-top:60px; }
+ .hero-art { min-height:350px; }
+ .design-grid { grid-template-columns:repeat(2,1fr); }
+ .process-grid { grid-template-columns:repeat(2,1fr); }
+ .nav-links a:not(.nav-cta) { display:none; }
+}
+@media(max-width:540px) {
+ .design-grid,.process-grid { grid-template-columns:1fr; }
+ .design-preview { height:230px; }
+ .hero-art { min-height:320px; }
+ .poster { width:190px; height:260px; }
+ .card-stack { width:190px; height:125px; right:-5px; }
+ .section { padding:65px 0; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#">FORME<span>.</span></a>
+    <nav class="nav-links">
+      <a href="#work">Our Work</a>
+      <a href="#branding">Branding</a>
+      <a href="#process">Process</a>
+      <a class="nav-cta" href="#contact">Start a Project</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow">Creative design studio</div>
+   <h1>Design that makes your brand <span>unforgettable.</span></h1>
+   <p>From premium visiting cards to stunning brochures and complete brand identities, we turn your ideas into visual experiences that leave a lasting impression.</p>
+   <div class="hero-actions">
+    <a class="btn btn-primary" href="#work">Explore Our Designs ↗</a>
+    <a class="btn btn-outline" href="#contact">Let's Talk</a>
+   </div>
+  </div>
+  <div class="hero-art">
+   <div class="poster">
+    <small>FORME CREATIVE</small>
+    <strong>Make<br>your mark.</strong>
+    <span>IDEAS INTO IDENTITY</span>
+   </div>
+   <div class="card-stack">
+    <b>FORME.</b>
+    <small>CREATIVE DESIGN STUDIO</small>
+    <i>Identity • Print • Digital</i>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="work">
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">Selected portfolio</div>
+   <h2>Creative work, thoughtfully designed.</h2>
+   <p>Explore sample concepts across business stationery, brochures and brand identity.</p>
+  </div>
+  <div class="filters">
+   <button class="filter active" data-filter="all">All Designs</button>
+   <button class="filter" data-filter="cards">Visiting Cards</button>
+   <button class="filter" data-filter="brochures">Brochures</button>
+   <button class="filter" data-filter="branding">Brand Identity</button>
+  </div>
+
+  <div class="design-grid">
+   <article class="design-card" data-category="cards">
+    <div class="design-preview" style="background:#e9f1ff">
+     <div class="business-card bc-blue"><small>PREMIUM BUSINESS IDENTITY</small><h4>ATELIER</h4><p>Creative Director<br>hello@atelier.demo<br>+91 98765 43210</p></div>
+    </div>
+    <div class="design-info"><h3>Atelier Visiting Card</h3><p>Elegant blue-and-white corporate stationery concept.</p><span class="tag">Visiting Card</span></div>
+   </article>
+
+   <article class="design-card" data-category="cards">
+    <div class="design-preview" style="background:#f2f4f7">
+     <div class="business-card bc-white"><small>BUILDING TOMORROW</small><h4>NORTHLINE</h4><p>Architecture & Interiors<br>studio@northline.demo</p></div>
+    </div>
+    <div class="design-info"><h3>Northline Business Card</h3><p>Minimal, clean identity for an architecture studio.</p><span class="tag">Visiting Card</span></div>
+   </article>
+
+   <article class="design-card" data-category="cards">
+    <div class="design-preview" style="background:#e8e9ec">
+     <div class="business-card bc-black"><small>THE ART OF DETAIL</small><h4>MONO.</h4><p>Brand & Creative Studio<br>design@mono.demo</p></div>
+    </div>
+    <div class="design-info"><h3>Mono Luxury Card</h3><p>Bold dark stationery with a refined modern look.</p><span class="tag">Visiting Card</span></div>
+   </article>
+
+   <article class="design-card" data-category="brochures">
+    <div class="design-preview" style="background:#e7efff">
+     <div class="brochure bro-blue"><small>01 / COMPANY PROFILE</small><h4>Ideas<br>in motion.</h4><p>Discover a smarter approach to modern living and business.</p><strong>BLUEPRINT CO.</strong></div>
+    </div>
+    <div class="design-info"><h3>Corporate Brochure</h3><p>Professional company profile and presentation concept.</p><span class="tag">Brochure</span></div>
+   </article>
+
+   <article class="design-card" data-category="brochures">
+    <div class="design-preview" style="background:#fff0e6">
+     <div class="brochure bro-orange"><small>FRESH • LOCAL • GOOD</small><h4>Taste<br>the joy.</h4><p>A fresh visual direction for a food and hospitality brand.</p><strong>CASA KITCHEN</strong></div>
+    </div>
+    <div class="design-info"><h3>Restaurant Brochure</h3><p>Warm, inviting promotional design for food businesses.</p><span class="tag">Brochure</span></div>
+   </article>
+
+   <article class="design-card" data-category="brochures">
+    <div class="design-preview" style="background:#e8f0e9">
+     <div class="brochure bro-dark"><small>LIVE WITH PURPOSE</small><h4>Find your<br>space.</h4><p>Explore thoughtfully designed homes and communities.</p><strong>VERDE LIVING</strong></div>
+    </div>
+    <div class="design-info"><h3>Real Estate Brochure</h3><p>Premium property marketing and project presentation.</p><span class="tag">Brochure</span></div>
+   </article>
+
+   <article class="design-card" data-category="branding">
+    <div class="design-preview" style="background:#edf4ff">
+     <div class="logo-sheet"><div class="logo-symbol"><span>A</span></div><strong>ARVÉ</strong><small>BEAUTY & WELLNESS</small></div>
+    </div>
+    <div class="design-info"><h3>Arvé Brand Identity</h3><p>Logo direction, typography and visual identity concept.</p><span class="tag">Brand Identity</span></div>
+   </article>
+
+   <article class="design-card" data-category="branding">
+    <div class="design-preview" style="background:#f4f0e9">
+     <div class="logo-sheet"><div class="logo-symbol" style="border-color:#9a7448"><span style="color:#9a7448">N</span></div><strong style="letter-spacing:5px">NOVA</strong><small>ARCHITECTURE STUDIO</small></div>
+    </div>
+    <div class="design-info"><h3>Nova Visual Identity</h3><p>Contemporary identity system for a design-led business.</p><span class="tag">Brand Identity</span></div>
+   </article>
+
+   <article class="design-card" data-category="branding">
+    <div class="design-preview" style="background:#e9f2ed">
+     <div class="logo-sheet"><div class="logo-symbol" style="border-color:#28634d"><span style="color:#28634d">V</span></div><strong style="color:#28634d">VERDE</strong><small>CONSCIOUS LIVING</small></div>
+    </div>
+    <div class="design-info"><h3>Verde Brand System</h3><p>Fresh, nature-inspired branding and visual language.</p><span class="tag">Brand Identity</span></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section brand-section" id="branding">
+ <div class="container brand-grid">
+  <div>
+   <div class="eyebrow">Beyond the logo</div>
+   <h2>A consistent identity builds lasting trust.</h2>
+   <p>Great branding is more than a logo. It brings together colours, typography, layouts and details to create a consistent experience across every customer touchpoint.</p>
+   <div class="brand-palette">
+    <div class="swatch" style="background:#173b75"></div>
+    <div class="swatch" style="background:#397df2"></div>
+    <div class="swatch" style="background:#dceaff"></div>
+    <div class="swatch" style="background:#f3c879"></div>
+    <div class="swatch" style="background:#fff;border:1px solid #ddd"></div>
+   </div>
+  </div>
+  <div class="brand-board">
+   <div class="board-top"><strong>ATELIER.</strong><span>BRAND GUIDELINES / 2026</span></div>
+   <div class="board-colors">
+    <div style="background:#173b75"></div><div style="background:#397df2"></div><div style="background:#dceaff"></div><div style="background:#f3c879"></div>
+   </div>
+   <div class="board-type">
+    <div><small>DISPLAY TYPEFACE</small><h3>Make it<br>memorable.</h3></div>
+    <div><small>BRAND VOICE</small><h3 style="font-family:'DM Sans';font-size:17px">Clear.<br>Confident.</h3></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="process">
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">How we work</div>
+   <h2>From first idea to final design.</h2>
+   <p>A clear creative process helps turn your requirements into designs with purpose.</p>
+  </div>
+  <div class="process-grid">
+   <div class="process"><span>01 / DISCOVER</span><h3>Understand</h3><p>We learn about your business, audience and design goals.</p></div>
+   <div class="process"><span>02 / EXPLORE</span><h3>Concept</h3><p>We develop creative directions and visual concepts.</p></div>
+   <div class="process"><span>03 / CREATE</span><h3>Design</h3><p>We refine the selected direction into polished designs.</p></div>
+   <div class="process"><span>04 / DELIVER</span><h3>Finalise</h3><p>We prepare the agreed design deliverables for your project.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="cta" id="contact">
+ <div class="container">
+  <h2>Let's make your brand stand out.</h2>
+  <p>Have an idea for a visiting card, brochure or complete brand identity?<br>Let's create something memorable together.</p>
+  <a class="btn" href="mailto:hello@tovik.in?subject=Graphic%20Design%20Enquiry">Discuss Your Project ↗</a>
+ </div>
+</section>
+
+<footer>
+ <div class="container">A graphic design portfolio concept by <strong>TOVIK Technologies</strong> · FORME Studio is a demo brand.</div>
+</footer>
+
+<script>
+const filters = document.querySelectorAll('.filter');
+const cards = document.querySelectorAll('.design-card');
+
+filters.forEach(button => {
+  button.addEventListener('click', () => {
+    filters.forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    const category = button.dataset.filter;
+    cards.forEach(card => {
+      card.style.display =
+        category === 'all' || card.dataset.category === category
+        ? 'block' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAVEN Estates | Premium Real Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:#2868e8;
+  --blue-dark:#174aab;
+  --ink:#17243b;
+  --muted:#71809a;
+  --light:#f3f7ff;
+  --line:#e9eef6;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:'DM Sans',sans-serif; color:var(--ink); background:#fff; }
+a { color:inherit; text-decoration:none; }
+button,input,select,textarea { font:inherit; }
+.container { width:min(1160px,90%); margin:auto; }
+header { height:82px; display:flex; align-items:center; border-bottom:1px solid var(--line); background:#fff; }
+.nav { display:flex; justify-content:space-between; align-items:center; }
+.logo { font-size:23px; font-weight:700; letter-spacing:2px; }
+.logo span { color:var(--blue); }
+.nav-links { display:flex; align-items:center; gap:28px; font-size:13px; font-weight:600; }
+.nav-links a:hover { color:var(--blue); }
+.nav-cta { background:var(--blue); color:white; padding:13px 19px; border-radius:7px; }
+.hero { padding:76px 0 70px; background:linear-gradient(115deg,#f3f7ff,#fff 75%); }
+.hero-grid { display:grid; grid-template-columns:1fr 1.08fr; gap:55px; align-items:center; }
+.eyebrow { color:var(--blue); font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; }
+h1 { font:600 clamp(43px,5.5vw,70px)/1.1 'Playfair Display',serif; margin:20px 0; }
+h1 span { color:var(--blue); }
+.hero p { color:var(--muted); font-size:14px; line-height:1.9; max-width:470px; }
+.hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:27px; }
+.btn { display:inline-block; padding:14px 20px; border-radius:7px; font-size:13px; font-weight:700; border:0; cursor:pointer; }
+.btn-primary { color:white; background:var(--blue); }
+.btn-outline { border:1px solid #d9e3f2; background:white; }
+.hero-image { height:440px; position:relative; border-radius:17px; overflow:hidden; box-shadow:0 25px 60px #183c7725; }
+.hero-image img { width:100%; height:100%; object-fit:cover; }
+.hero-label { position:absolute; bottom:20px; left:20px; right:20px; padding:18px 20px; background:#ffffffed; border-radius:10px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.hero-label small { color:var(--muted); font-size:10px; }
+.hero-label strong { display:block; font-size:16px; margin-top:4px; }
+.hero-label b { color:var(--blue); font-size:18px; }
+.search-wrap { margin-top:-28px; position:relative; z-index:2; }
+.search-box { background:white; border:1px solid var(--line); box-shadow:0 15px 40px #173d7512; border-radius:12px; padding:20px; display:grid; grid-template-columns:repeat(3,1fr) auto; gap:13px; align-items:end; }
+.field label { display:block; font-size:10px; color:var(--muted); font-weight:700; margin-bottom:8px; text-transform:uppercase; letter-spacing:1px; }
+.field select,.field input { width:100%; border:1px solid #e3eaf4; border-radius:7px; padding:12px; color:var(--ink); background:white; outline:none; font-size:12px; }
+.field select:focus,.field input:focus { border-color:var(--blue); }
+.section { padding:85px 0; }
+.section-heading { max-width:650px; text-align:center; margin:0 auto 40px; }
+.section-heading h2 { font:600 clamp(31px,4vw,45px) 'Playfair Display',serif; margin:13px 0; }
+.section-heading p { color:var(--muted); font-size:14px; line-height:1.8; }
+.property-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:23px; }
+.property-card { border:1px solid var(--line); border-radius:13px; overflow:hidden; background:white; transition:.25s; }
+.property-card:hover { transform:translateY(-6px); box-shadow:0 17px 40px #173d7515; }
+.property-image { height:220px; position:relative; overflow:hidden; }
+.property-image img { width:100%; height:100%; object-fit:cover; transition:.4s; }
+.property-card:hover .property-image img { transform:scale(1.05); }
+.status { position:absolute; top:14px; left:14px; background:white; color:var(--blue); padding:7px 11px; border-radius:5px; font-size:9px; font-weight:700; letter-spacing:1px; }
+.property-info { padding:19px; }
+.property-info small { color:var(--muted); font-size:10px; }
+.property-info h3 { font-size:17px; margin:7px 0; }
+.property-info p { color:var(--muted); font-size:11px; }
+.property-meta { display:flex; gap:15px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:13px 0; margin:15px 0; color:#596984; font-size:10px; }
+.property-bottom { display:flex; justify-content:space-between; align-items:center; }
+.price { font-size:19px; font-weight:700; color:var(--blue); }
+.view-btn { border:1px solid #dbe5f4; padding:9px 12px; border-radius:6px; background:white; font-size:10px; font-weight:700; color:var(--ink); }
+.view-btn:hover { background:var(--blue); color:white; border-color:var(--blue); }
+.featured { background:var(--light); }
+.featured-grid { display:grid; grid-template-columns:1.05fr 1fr; gap:50px; align-items:center; }
+.featured-image { height:390px; border-radius:15px; overflow:hidden; }
+.featured-image img { width:100%; height:100%; object-fit:cover; }
+.featured-copy h2 { font:600 42px 'Playfair Display'; margin:15px 0; }
+.featured-copy p { color:var(--muted); font-size:13px; line-height:1.9; }
+.featured-points { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:24px 0; }
+.point { padding:14px; background:white; border-radius:8px; }
+.point strong { display:block; font-size:17px; color:var(--blue); }
+.point small { color:var(--muted); font-size:10px; }
+.why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.why-card { padding:25px; border:1px solid var(--line); border-radius:12px; }
+.why-icon { width:43px; height:43px; border-radius:10px; background:#eaf1ff; color:var(--blue); display:grid; place-items:center; font-size:21px; }
+.why-card h3 { font-size:16px; margin:17px 0 9px; }
+.why-card p { color:var(--muted); font-size:12px; line-height:1.8; }
+.cta { padding:68px 0; text-align:center; color:white; background:linear-gradient(110deg,#2057bd,#4383f3); }
+.cta h2 { font:600 clamp(30px,4vw,43px) 'Playfair Display'; margin-bottom:14px; }
+.cta p { color:#e4edff; font-size:13px; line-height:1.8; }
+.cta .btn { background:white; color:var(--blue-dark); margin-top:23px; }
+.contact-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:40px; }
+.contact-copy h2 { font:600 39px 'Playfair Display'; margin:13px 0; }
+.contact-copy p { color:var(--muted); line-height:1.9; font-size:13px; }
+.contact-form { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+.contact-form input,.contact-form select,.contact-form textarea { width:100%; border:1px solid #e1e8f2; border-radius:7px; padding:13px; font-size:12px; outline:none; }
+.contact-form textarea { grid-column:1/-1; min-height:100px; resize:vertical; }
+.contact-form button { grid-column:1/-1; }
+footer { background:#f5f8fd; padding:28px 0; color:var(--muted); font-size:11px; text-align:center; }
+footer strong { color:var(--blue); }
+.empty { grid-column:1/-1; text-align:center; color:var(--muted); padding:35px; }
+@media(max-width:850px) {
+ .hero-grid,.featured-grid,.contact-grid { grid-template-columns:1fr; }
+ .property-grid { grid-template-columns:repeat(2,1fr); }
+ .search-box { grid-template-columns:1fr 1fr; }
+ .nav-links a:not(.nav-cta) { display:none; }
+}
+@media(max-width:560px) {
+ .property-grid,.why-grid { grid-template-columns:1fr; }
+ .search-box { grid-template-columns:1fr; }
+ .hero-image { height:320px; }
+ .hero-label { padding:13px; }
+ .featured-image { height:280px; }
+ .featured-copy h2 { font-size:34px; }
+ .contact-form { grid-template-columns:1fr; }
+ .contact-form textarea,.contact-form button { grid-column:auto; }
+ .section { padding:65px 0; }
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="#" class="logo">HAVEN<span>.</span></a>
+  <nav class="nav-links">
+   <a href="#properties">Properties</a>
+   <a href="#about">About</a>
+   <a href="#why-us">Why Haven</a>
+   <a href="#contact" class="nav-cta">Enquire Now</a>
+  </nav>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="container hero-grid">
+  <div>
+   <div class="eyebrow">Find a place to call home</div>
+   <h1>Discover a life beyond <span>ordinary.</span></h1>
+   <p>Explore thoughtfully selected homes, modern apartments and exceptional properties. Your next chapter begins with the right space.</p>
+   <div class="hero-actions">
+    <a href="#properties" class="btn btn-primary">Explore Properties ↗</a>
+    <a href="#contact" class="btn btn-outline">Talk to Our Team</a>
+   </div>
+  </div>
+  <div class="hero-image">
+   <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="Modern luxury home">
+   <div class="hero-label">
+    <div><small>FEATURED PROPERTY</small><strong>The Azure Residence · Chennai</strong></div>
+    <b>₹1.25 Cr</b>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="container search-wrap">
+ <div class="search-box">
+  <div class="field">
+   <label for="location">Preferred Location</label>
+   <select id="location">
+    <option value="all">All Locations</option>
+    <option value="chennai">Chennai</option>
+    <option value="coimbatore">Coimbatore</option>
+    <option value="pondicherry">Pondicherry</option>
+   </select>
+  </div>
+  <div class="field">
+   <label for="type">Property Type</label>
+   <select id="type">
+    <option value="all">All Property Types</option>
+    <option value="apartment">Apartment</option>
+    <option value="villa">Villa</option>
+    <option value="house">Independent House</option>
+   </select>
+  </div>
+  <div class="field">
+   <label for="budget">Budget</label>
+   <select id="budget">
+    <option value="all">Any Budget</option>
+    <option value="under80">Below ₹80 Lakhs</option>
+    <option value="80to150">₹80 Lakhs – ₹1.5 Cr</option>
+    <option value="above150">Above ₹1.5 Cr</option>
+   </select>
+  </div>
+  <button class="btn btn-primary" id="searchBtn">Find Properties</button>
+ </div>
+</div>
+
+<section class="section" id="properties">
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">Explore our collection</div>
+   <h2>Find the property that feels right.</h2>
+   <p>Browse these sample property concepts. Each listing demonstrates how a real estate business can present its properties online.</p>
+  </div>
+
+  <div class="property-grid" id="propertyGrid">
+   <article class="property-card" data-location="chennai" data-type="villa" data-price="125">
+    <div class="property-image">
+     <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80" alt="Luxury villa">
+     <span class="status">FEATURED</span>
+    </div>
+    <div class="property-info">
+     <small>CHENNAI · ECR</small><h3>The Azure Residence</h3><p>Contemporary luxury villa with private garden.</p>
+     <div class="property-meta"><span>4 Beds</span><span>4 Baths</span><span>3,200 sq.ft.</span></div>
+     <div class="property-bottom"><span class="price">₹1.25 Cr</span><button class="view-btn" data-property="The Azure Residence">View Details ↗</button></div>
+    </div>
+   </article>
+
+   <article class="property-card" data-location="coimbatore" data-type="apartment" data-price="72">
+    <div class="property-image">
+     <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80" alt="Modern apartment">
+     <span class="status">NEW LISTING</span>
+    </div>
+    <div class="property-info">
+     <small>COIMBATORE · RS PURAM</small><h3>Skyline Heights</h3><p>Bright modern apartment in a connected neighbourhood.</p>
+     <div class="property-meta"><span>3 Beds</span><span>2 Baths</span><span>1,650 sq.ft.</span></div>
+     <div class="property-bottom"><span class="price">₹72 L</span><button class="view-btn" data-property="Skyline Heights">View Details ↗</button></div>
+    </div>
+   </article>
+
+   <article class="property-card" data-location="pondicherry" data-type="house" data-price="95">
+    <div class="property-image">
+     <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80" alt="Contemporary independent home">
+     <span class="status">POPULAR</span>
+    </div>
+    <div class="property-info">
+     <small>PONDICHERRY · WHITE TOWN</small><h3>Casa Verde</h3><p>A calm independent home with beautiful open spaces.</p>
+     <div class="property-meta"><span>3 Beds</span><span>3 Baths</span><span>2,100 sq.ft.</span></div>
+     <div class="property-bottom"><span class="price">₹95 L</span><button class="view-btn" data-property="Casa Verde">View Details ↗</button></div>
+    </div>
+   </article>
+
+   <article class="property-card" data-location="chennai" data-type="apartment" data-price="58">
+    <div class="property-image">
+     <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Apartment interior">
+     <span class="status">READY TO MOVE</span>
+    </div>
+    <div class="property-info">
+     <small>CHENNAI · OMR</small><h3>Bluebell Apartments</h3><p>Elegant apartment with a welcoming family layout.</p>
+     <div class="property-meta"><span>2 Beds</span><span>2 Baths</span><span>1,250 sq.ft.</span></div>
+     <div class="property-bottom"><span class="price">₹58 L</span><button class="view-btn" data-property="Bluebell Apartments">View Details ↗</button></div>
+    </div>
+   </article>
+
+   <article class="property-card" data-location="coimbatore" data-type="villa" data-price="165">
+    <div class="property-image">
+     <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=900&q=80" alt="Contemporary luxury villa">
+     <span class="status">PREMIUM</span>
+    </div>
+    <div class="property-info">
+     <small>COIMBATORE · VADAVALLI</small><h3>Willow Creek Villa</h3><p>Spacious luxury living surrounded by greenery.</p>
+     <div class="property-meta"><span>4 Beds</span><span>4 Baths</span><span>3,500 sq.ft.</span></div>
+     <div class="property-bottom"><span class="price">₹1.65 Cr</span><button class="view-btn" data-property="Willow Creek Villa">View Details ↗</button></div>
+    </div>
+   </article>
+
+   <article class="property-card" data-location="chennai" data-type="house" data-price="78">
+    <div class="property-image">
+     <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80" alt="Modern family home">
+     <span class="status">GREAT VALUE</span>
+    </div>
+    <div class="property-info">
+     <small>CHENNAI · TAMBARAM</small><h3>Olive Garden Home</h3><p>A comfortable family home with a modern design.</p>
+     <div class="property-meta"><span>3 Beds</span><span>2 Baths</span><span>1,800 sq.ft.</span></div>
+     <div class="property-bottom"><span class="price">₹78 L</span><button class="view-btn" data-property="Olive Garden Home">View Details ↗</button></div>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section featured" id="about">
+ <div class="container featured-grid">
+  <div class="featured-image">
+   <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=85" alt="Premium home architecture">
+  </div>
+  <div class="featured-copy">
+   <div class="eyebrow">A better way to find home</div>
+   <h2>Every great journey starts with the right address.</h2>
+   <p>HAVEN Estates is a sample real estate brand concept designed to demonstrate a modern property website. A real estate business can use a website like this to display available properties, highlight features and receive buyer enquiries.</p>
+   <div class="featured-points">
+    <div class="point"><strong>01</strong><small>Personalised property discovery</small></div>
+    <div class="point"><strong>02</strong><small>Clear property information</small></div>
+    <div class="point"><strong>03</strong><small>Simple enquiry experience</small></div>
+    <div class="point"><strong>04</strong><small>Responsive design</small></div>
+   </div>
+   <a href="#contact" class="btn btn-primary">Connect With Us ↗</a>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="why-us">
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">The HAVEN difference</div>
+   <h2>Property discovery, made simple.</h2>
+   <p>Useful website features that help a real estate business present properties professionally.</p>
+  </div>
+  <div class="why-grid">
+   <div class="why-card"><div class="why-icon">⌂</div><h3>Beautiful Property Pages</h3><p>Showcase property images, descriptions, prices and key features in one place.</p></div>
+   <div class="why-card"><div class="why-icon">⌕</div><h3>Easy Property Search</h3><p>Help visitors narrow down listings by location, property type and budget.</p></div>
+   <div class="why-card"><div class="why-icon">↗</div><h3>Enquiry Ready</h3><p>Give interested buyers a clear way to request more information.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="cta">
+ <div class="container">
+  <h2>Your next address could be here.</h2>
+  <p>Explore the sample listings and send an enquiry to see the website experience.</p>
+  <a class="btn" href="#contact">Request Property Information ↗</a>
+ </div>
+</section>
+
+<section class="section" id="contact">
+ <div class="container contact-grid">
+  <div class="contact-copy">
+   <div class="eyebrow">Get in touch</div>
+   <h2>Let's find your next space.</h2>
+   <p>Interested in a property? Send a sample enquiry below. This demo form shows the front-end experience only; it does not send or store real enquiries.</p>
+  </div>
+  <form class="contact-form" id="enquiryForm">
+   <input type="text" placeholder="Your name" required>
+   <input type="email" placeholder="Email address" required>
+   <input type="tel" placeholder="Phone number">
+   <select id="enquiryProperty">
+    <option value="">Select a property</option>
+    <option>The Azure Residence</option>
+    <option>Skyline Heights</option>
+    <option>Casa Verde</option>
+    <option>Bluebell Apartments</option>
+    <option>Willow Creek Villa</option>
+    <option>Olive Garden Home</option>
+   </select>
+   <textarea placeholder="Tell us what you are looking for..."></textarea>
+   <button class="btn btn-primary" type="submit">Send Sample Enquiry ↗</button>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <div class="container">HAVEN Estates is a demonstration brand concept · Designed by <strong>TOVIK Technologies</strong> · Sample property listings and prices only.</div>
+</footer>
+
+<script>
+const propertyCards = [...document.querySelectorAll('.property-card')];
+
+document.getElementById('searchBtn').addEventListener('click', () => {
+  const location = document.getElementById('location').value;
+  const type = document.getElementById('type').value;
+  const budget = document.getElementById('budget').value;
+  let visible = 0;
+
+  propertyCards.forEach(card => {
+    const price = Number(card.dataset.price);
+    const locationMatch = location === 'all' || card.dataset.location === location;
+    const typeMatch = type === 'all' || card.dataset.type === type;
+    const budgetMatch =
+      budget === 'all' ||
+      (budget === 'under80' && price < 80) ||
+      (budget === '80to150' && price >= 80 && price <= 150) ||
+      (budget === 'above150' && price > 150);
+
+    const show = locationMatch && typeMatch && budgetMatch;
+    card.style.display = show ? 'block' : 'none';
+    if (show) visible++;
+  });
+
+  let empty = document.querySelector('.empty');
+  if (!visible) {
+    if (!empty) {
+      empty = document.createElement('div');
+      empty.className = 'empty';
+      empty.textContent = 'No sample properties match these filters. Try another search.';
+      document.getElementById('propertyGrid').appendChild(empty);
+    }
+  } else if (empty) {
+    empty.remove();
+  }
+});
+
+document.querySelectorAll('.view-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    const property = button.dataset.property;
+    document.getElementById('enquiryProperty').value = property;
+    document.getElementById('contact').scrollIntoView({ behavior:'smooth' });
+  });
+});
+
+document.getElementById('enquiryForm').addEventListener('submit', event => {
+  event.preventDefault();
+  alert('Thank you! This is a sample demo form. No real enquiry has been sent.');
+  event.target.reset();
+});
+</script>
+</body>
+</html>

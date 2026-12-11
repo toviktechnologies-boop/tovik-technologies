@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIXORA STUDIO | Digital Design Experiences</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:#17233b;background:#fff}
+header{height:82px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #edf0f5}
+.logo{font:800 23px Manrope;color:#3867ed;letter-spacing:-1px}
+.logo span{color:#182640}
+nav{display:flex;gap:30px}
+nav a{text-decoration:none;color:#59647a;font-size:12px;font-weight:700}
+nav a:hover{color:#3867ed}
+.btn{display:inline-block;padding:14px 22px;background:#3867ed;color:white;text-decoration:none;border-radius:5px;font-size:12px;font-weight:700}
+.hero{padding:105px 10% 85px;background:linear-gradient(130deg,#f1f5ff,#fff 60%,#edf4ff);text-align:center}
+.tag{font-size:11px;color:#3867ed;font-weight:800;letter-spacing:3px}
+h1,h2,h3{font-family:Manrope,sans-serif}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.1;letter-spacing:-3px;margin:25px auto;max-width:900px}
+h1 span{color:#3867ed}
+.hero p{color:#788399;font-size:16px;line-height:1.9;max-width:650px;margin:0 auto 30px}
+.hero-art{max-width:950px;margin:65px auto 0;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:14px;align-items:center}
+.mock{border-radius:13px;padding:14px;background:#fff;box-shadow:0 18px 45px #3659a51c;text-align:left}
+.mock img{width:100%;height:175px;object-fit:cover;border-radius:8px}
+.mock strong{display:block;margin:13px 0 5px;font-size:13px}
+.mock small{color:#8993a8;font-size:10px}
+.mock.mainmock{background:#3867ed;color:white;transform:translateY(-15px)}
+.mock.mainmock img{height:235px}
+.mock.mainmock small{color:#dce5ff}
+section{padding:90px 9%}
+.heading{text-align:center;margin-bottom:45px}
+.heading h2{font-size:clamp(30px,5vw,45px);margin:12px 0}
+.heading p{font-size:13px;color:#8791a4;line-height:1.8}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.project{border:1px solid #e9edf5;border-radius:12px;overflow:hidden;transition:.25s}
+.project:hover{transform:translateY(-6px);box-shadow:0 20px 45px #263b6814}
+.project img{width:100%;height:290px;object-fit:cover;display:block}
+.project-info{padding:22px}
+.project-info h3{font-size:19px;margin-bottom:8px}
+.project-info p{font-size:12px;line-height:1.8;color:#8590a4}
+.chip{display:inline-block;padding:7px 11px;margin-top:14px;background:#edf2ff;color:#3867ed;border-radius:20px;font-size:10px;font-weight:700}
+.services{background:#f6f8fc}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.service{padding:27px;background:white;border-radius:10px;border:1px solid #e9edf5}
+.icon{width:43px;height:43px;background:#edf2ff;border-radius:11px;display:grid;place-items:center;color:#3867ed;font-size:20px;margin-bottom:18px}
+.service h3{font-size:17px;margin-bottom:9px}
+.service p{font-size:12px;line-height:1.8;color:#8791a4}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{border-top:2px solid #3867ed;padding-top:19px}
+.step b{font:800 28px Manrope;color:#3867ed}
+.step h3{margin:12px 0;font-size:16px}
+.step p{font-size:12px;color:#8791a4;line-height:1.8}
+.cta{margin:20px 9% 90px;padding:65px 30px;background:#1d3159;border-radius:15px;text-align:center;color:white}
+.cta h2{font-size:clamp(28px,4vw,42px);margin-bottom:15px}
+.cta p{color:#cbd6eb;font-size:13px;margin-bottom:25px}
+footer{padding:28px 8%;background:#121f38;color:#aab6cc;display:flex;justify-content:space-between;font-size:11px}
+@media(max-width:750px){
+header{padding:0 5%;height:70px}nav{gap:12px}nav a{font-size:10px}header .btn{display:none}
+.hero{padding:75px 6% 60px}h1{letter-spacing:-1.5px}
+.hero-art{grid-template-columns:1fr 1fr;gap:10px;margin-top:45px}
+.mock.mainmock{grid-column:1/-1;grid-row:1;transform:none}
+.mock.mainmock img{height:210px}
+.mock img{height:140px}
+section{padding:65px 6%}
+.projects{grid-template-columns:1fr}
+.project img{height:230px}
+.service-grid{grid-template-columns:1fr 1fr}
+.process{grid-template-columns:1fr 1fr}
+.cta{margin:0 5% 60px;padding:50px 20px}
+footer{gap:15px;flex-direction:column;text-align:center}
+}
+@media(max-width:430px){nav{gap:8px}nav a{font-size:9px}.logo{font-size:19px}.service-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">PIXORA<span> STUDIO.</span></div>
+<nav><a href="#home">HOME</a><a href="#work">OUR WORK</a><a href="#services">SERVICES</a><a href="#process">PROCESS</a></nav>
+<a href="#contact" class="btn">START A PROJECT ↗</a>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="tag">DESIGNING THE DIGITAL FUTURE</div>
+<h1>We Make Digital<br>Experiences <span>Beautiful.</span></h1>
+<p>We transform complex ideas into simple, elegant and meaningful digital experiences. Thoughtful design. Seamless interactions. Lasting impressions.</p>
+<a href="#work" class="btn">EXPLORE OUR WORK ↗</a>
+<div class="hero-art">
+<div class="mock"><img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=700" alt="Creative design"><strong>Creative Direction</strong><small>Brand & Visual Identity</small></div>
+<div class="mock mainmock"><img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?w=900" alt="Digital product design"><strong>Digital Product Experience</strong><small>Beautiful interfaces built around people.</small></div>
+<div class="mock"><img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=700" alt="Mobile application"><strong>Mobile Experience</strong><small>App & Interaction Design</small></div>
+</div>
+</section>
+
+<section id="work">
+<div class="heading"><div class="tag">SELECTED PROJECTS</div><h2>Design That Makes An Impact</h2><p>Explore a collection of digital concepts and creative experiments.</p></div>
+<div class="projects">
+<article class="project"><img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?w=1000" alt="Website design concept"><div class="project-info"><h3>Nova Digital Platform</h3><p>A modern digital platform concept with a clean interface and intuitive user journey.</p><span class="chip">WEB DESIGN</span></div></article>
+<article class="project"><img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1000" alt="Mobile app design"><div class="project-info"><h3>Flow Mobile Experience</h3><p>A user-focused mobile interface concept designed for clarity and ease of use.</p><span class="chip">APP DESIGN</span></div></article>
+<article class="project"><img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=1000" alt="Brand identity"><div class="project-info"><h3>Forma Brand System</h3><p>A cohesive visual identity exploring colour, typography and creative expression.</p><span class="chip">BRANDING</span></div></article>
+<article class="project"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1000" alt="Dashboard design"><div class="project-info"><h3>Insight Analytics</h3><p>A clear and structured dashboard concept that makes complex information easier to understand.</p><span class="chip">DASHBOARD UI</span></div></article>
+</div>
+</section>
+
+<section class="services" id="services">
+<div class="heading"><div class="tag">WHAT WE DO</div><h2>Design Services</h2><p>From first sketch to final experience, we design with purpose.</p></div>
+<div class="service-grid">
+<div class="service"><div class="icon">✦</div><h3>Website UI/UX</h3><p>Modern, responsive and conversion-focused website experiences.</p></div>
+<div class="service"><div class="icon">▣</div><h3>Mobile App Design</h3><p>Intuitive mobile application interfaces and user flows.</p></div>
+<div class="service"><div class="icon">◈</div><h3>Brand Identity</h3><p>Visual systems that communicate a memorable brand story.</p></div>
+<div class="service"><div class="icon">▤</div><h3>Dashboard Design</h3><p>Organised dashboards that make information easy to navigate.</p></div>
+<div class="service"><div class="icon">◎</div><h3>Prototyping</h3><p>Interactive prototypes to explore and test digital ideas.</p></div>
+<div class="service"><div class="icon">✧</div><h3>Design Systems</h3><p>Consistent components and reusable design foundations.</p></div>
+</div>
+</section>
+
+<section id="process">
+<div class="heading"><div class="tag">HOW WE WORK</div><h2>From Idea To Experience</h2><p>A thoughtful process that keeps every detail purposeful.</p></div>
+<div class="process">
+<div class="step"><b>01</b><h3>Discover</h3><p>Understand your goals, audience and project requirements.</p></div>
+<div class="step"><b>02</b><h3>Explore</h3><p>Develop concepts, layouts and visual directions.</p></div>
+<div class="step"><b>03</b><h3>Design</h3><p>Create polished interfaces and interactive prototypes.</p></div>
+<div class="step"><b>04</b><h3>Deliver</h3><p>Prepare a consistent, responsive design handover.</p></div>
+</div>
+</section>
+
+<section class="cta" id="contact">
+<h2>Have A Great Idea?</h2>
+<p>Let's turn your next digital idea into an experience people love.</p>
+<a href="mailto:hello@example.com" class="btn">LET'S TALK ABOUT YOUR PROJECT ↗</a>
+</section>
+</main>
+<footer><strong>PIXORA STUDIO.</strong><span>UI/UX Design Demo · Created by TOVIK Technologies</span><span>© 2026</span></footer>
+</body>
+</html>

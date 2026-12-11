@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURIX | Future of Technology</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#f7faff;color:#18243c;overflow-x:hidden}
+header{height:82px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;background:#fff;position:relative;z-index:5;border-bottom:1px solid #e9eef8}
+.logo{font:800 24px Manrope;letter-spacing:3px;color:#2461df}
+nav{display:flex;gap:30px}
+nav a{font-size:12px;text-decoration:none;color:#69758c;font-weight:600}
+nav a:hover{color:#2461df}
+.btn{display:inline-block;background:#2461df;color:white;padding:14px 24px;border-radius:5px;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:1px;border:0;cursor:pointer}
+.hero{min-height:650px;padding:70px 9%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:35px;background:radial-gradient(circle at 75% 50%,#dce9ff,#f7faff 55%)}
+.tag{font-size:11px;color:#2461df;font-weight:800;letter-spacing:3px}
+h1,h2,h3{font-family:Manrope,sans-serif}
+h1{font-size:clamp(44px,6vw,75px);line-height:1.08;letter-spacing:-3px;margin:23px 0}
+h1 span{color:#2461df}
+.hero p{font-size:15px;color:#78849a;line-height:1.9;max-width:470px;margin-bottom:27px}
+.visual{height:480px;position:relative;display:grid;place-items:center;perspective:900px}
+.orbit{position:absolute;border:1px solid #8db2f5;border-radius:50%;width:400px;height:400px;transform:rotateX(68deg);animation:spin 15s linear infinite}
+.orbit.two{width:340px;height:340px;transform:rotateX(68deg) rotateZ(50deg);animation-direction:reverse;border-color:#b6cafa}
+.orbit.three{width:470px;height:470px;transform:rotateX(68deg) rotateZ(100deg);border-color:#d0dfff}
+.product{width:225px;height:300px;border-radius:35px;background:linear-gradient(145deg,#f9fcff,#c5d8fb 50%,#6591e9);box-shadow:25px 35px 70px #315eac40,inset 5px 5px 15px #ffffffcc;position:relative;transform:rotateY(-20deg) rotateX(8deg);animation:float 5s ease-in-out infinite;z-index:2}
+.product:before{content:"";position:absolute;inset:17px;border:1px solid #ffffff9c;border-radius:25px}
+.product:after{content:"A";position:absolute;inset:0;display:grid;place-items:center;font:900 135px Manrope;color:#ffffffc9;text-shadow:8px 15px 30px #3868b566}
+.product-top{position:absolute;top:15px;left:50%;transform:translateX(-50%);width:55px;height:5px;border-radius:8px;background:#ffffffbb;z-index:3}
+.glow{position:absolute;width:240px;height:240px;border-radius:50%;background:#79a9ff70;filter:blur(55px)}
+@keyframes float{0%,100%{transform:translateY(0) rotateY(-20deg) rotateX(8deg)}50%{transform:translateY(-18px) rotateY(-12deg) rotateX(12deg)}}
+@keyframes spin{to{transform:rotateX(68deg) rotateZ(360deg)}}
+section{padding:90px 9%}
+.heading{text-align:center;margin-bottom:45px}
+.heading h2{font-size:clamp(30px,5vw,45px);margin:13px 0}
+.heading p{font-size:13px;color:#8490a4;line-height:1.8}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{background:white;padding:30px;border:1px solid #e9eef8;border-radius:12px}
+.feature .icon{font-size:28px;color:#2461df}
+.feature h3{font-size:17px;margin:18px 0 10px}
+.feature p{font-size:12px;color:#8792a5;line-height:1.8}
+.showcase{background:#eaf1ff}
+.show-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.show-grid img{width:100%;height:370px;object-fit:cover;border-radius:13px}
+.show-grid h2{font-size:38px;margin:15px 0}
+.show-grid p{font-size:14px;color:#74829b;line-height:2;margin-bottom:20px}
+.specs{display:flex;gap:35px;flex-wrap:wrap;margin-top:25px}
+.spec strong{display:block;font:800 25px Manrope;color:#2461df}
+.spec span{font-size:10px;color:#8792a5}
+.colors{display:flex;gap:12px;margin:25px 0}
+.color{width:30px;height:30px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #ccd5e6;cursor:pointer}
+.color.active{box-shadow:0 0 0 2px #2461df}
+.cta{background:#172e59;color:white;text-align:center}
+.cta h2{font-size:clamp(30px,5vw,45px);margin-bottom:15px}
+.cta p{color:#c2cee3;font-size:13px;margin-bottom:25px}
+footer{background:#101e37;color:#aab7cd;padding:28px 8%;text-align:center;font-size:11px}
+@media(max-width:800px){
+header{padding:0 5%}nav{gap:12px}nav a{font-size:10px}header .btn{display:none}
+.hero{grid-template-columns:1fr;padding:65px 7%;text-align:center}
+.hero p{margin:0 auto 25px}.visual{height:390px}.orbit{width:300px;height:300px}.orbit.two{width:250px;height:250px}.orbit.three{width:350px;height:350px}
+.product{width:175px;height:245px}
+section{padding:65px 7%}.features{grid-template-columns:1fr 1fr}.show-grid{grid-template-columns:1fr}.show-grid img{height:270px}
+}
+@media(max-width:480px){
+.logo{font-size:19px}nav{gap:8px}nav a{font-size:9px}
+.features{grid-template-columns:1fr}.visual{height:330px}.orbit{width:245px;height:245px}.orbit.two{width:210px;height:210px}.orbit.three{width:285px;height:285px}
+.product{width:150px;height:215px}.show-grid h2{font-size:29px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">AURIX.</div>
+<nav><a href="#home">HOME</a><a href="#features">FEATURES</a><a href="#design">DESIGN</a></nav>
+<a href="#contact" class="btn">DISCOVER AURIX ↗</a>
+</header>
+<main>
+<section class="hero" id="home">
+<div>
+<div class="tag">ENGINEERED FOR TOMORROW</div>
+<h1>Beyond The<br>Ordinary.<br><span>Into The Future.</span></h1>
+<p>Meet a new generation of intelligent design. Where precision engineering meets an extraordinary visual experience.</p>
+<a href="#features" class="btn">EXPLORE THE EXPERIENCE ↗</a>
+</div>
+<div class="visual">
+<div class="glow"></div><div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div>
+<div class="product"><div class="product-top"></div></div>
+</div>
+</section>
+
+<section id="features">
+<div class="heading"><div class="tag">A NEW PERSPECTIVE</div><h2>Designed To Inspire</h2><p>Every detail is an expression of purposeful innovation.</p></div>
+<div class="features">
+<div class="feature"><div class="icon">✧</div><h3>Intelligent Design</h3><p>Thoughtful design that blends aesthetics with a smooth user experience.</p></div>
+<div class="feature"><div class="icon">◈</div><h3>Precision Engineering</h3><p>Carefully developed details and a refined approach to every interaction.</p></div>
+<div class="feature"><div class="icon">◎</div><h3>Future Ready</h3><p>A forward-looking product experience built around modern expectations.</p></div>
+</div>
+</section>
+
+<section class="showcase" id="design">
+<div class="show-grid">
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1000" alt="Modern technology workspace">
+<div>
+<div class="tag">THE AURIX EXPERIENCE</div>
+<h2>Innovation In Every Detail.</h2>
+<p>A premium product concept that demonstrates how an engaging landing page can bring a brand's vision to life through visual storytelling, interaction and thoughtful presentation.</p>
+<div class="specs">
+<div class="spec"><strong>3D</strong><span>VISUAL DESIGN</span></div>
+<div class="spec"><strong>360°</strong><span>EXPERIENCE</span></div>
+<div class="spec"><strong>100%</strong><span>RESPONSIVE</span></div>
+</div>
+<div class="colors">
+<button class="color active" style="background:#6b94e7" aria-label="Blue"></button>
+<button class="color" style="background:#222a38" aria-label="Black"></button>
+<button class="color" style="background:#c7b6a1" aria-label="Sand"></button>
+</div>
+<p id="colorName" style="font-size:11px">Selected finish: Ice Blue</p>
+</div>
+</div>
+</section>
+
+<section class="cta" id="contact">
+<h2>Your Brand Deserves A Remarkable Website.</h2>
+<p>Let's create an immersive digital experience for your next idea.</p>
+<a href="mailto:hello@example.com" class="btn">START YOUR PROJECT ↗</a>
+</section>
+</main>
+<footer>AURIX PRODUCT CONCEPT · 3D WEBSITE DEMO · CREATED BY TOVIK TECHNOLOGIES</footer>
+<script>
+const names=['Ice Blue','Midnight Black','Warm Sand'];
+document.querySelectorAll('.color').forEach((button,index)=>{
+button.addEventListener('click',()=>{
+document.querySelectorAll('.color').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+document.getElementById('colorName').textContent='Selected finish: '+names[index];
+document.querySelector('.product').style.background=[
+'linear-gradient(145deg,#f9fcff,#c5d8fb 50%,#6591e9)',
+'linear-gradient(145deg,#8993a4,#343c4c 50%,#101725)',
+'linear-gradient(145deg,#fff4df,#d5c1a6 50%,#a78b6b)'
+][index];
+});
+});
+</script>
+</body>
+</html>

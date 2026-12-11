@@ -2,338 +2,347 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NEXT GENERATION | Photography Studio</title>
-  <meta name="description" content="NEXT GENERATION Photography Studio - Capturing beautiful moments and unforgettable stories.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXT GENERATION | Visual Stories & Photography</title>
+<meta name="description" content="NEXT GENERATION Photography Studio — premium wedding, portrait, fashion and event photography.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+<style>
+:root {
+  --blue:#2868e8;
+  --ink:#18243a;
+  --muted:#718096;
+  --light:#f3f7ff;
+  --white:#fff;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'DM Sans',sans-serif; color:var(--ink); background:white; }
+a { text-decoration:none; color:inherit; }
+button,input,textarea,select { font:inherit; }
+.container { width:min(1200px,90%); margin:auto; }
 
-    html { scroll-behavior: smooth; }
+header {
+  height:82px; position:sticky; top:0; z-index:20;
+  background:#ffffffed; backdrop-filter:blur(15px);
+  border-bottom:1px solid #eaf0f8;
+}
+.nav { height:100%; display:flex; align-items:center; justify-content:space-between; }
+.logo { font-size:21px; font-weight:700; letter-spacing:2px; }
+.logo span { color:var(--blue); }
+.nav-links { display:flex; align-items:center; gap:30px; font-size:12px; font-weight:700; }
+.nav-links a:hover { color:var(--blue); }
+.nav-contact { padding:12px 19px; background:var(--blue); color:white; border-radius:5px; }
 
-    body {
-      font-family: Arial, sans-serif;
-      color: #17233b;
-      background: #fff;
-    }
+.hero {
+  min-height:650px; position:relative; display:flex; align-items:center;
+  overflow:hidden; background:#eaf2ff;
+}
+.hero-image {
+  position:absolute; inset:0;
+  background:
+   linear-gradient(90deg,rgba(12,27,48,.78),rgba(12,27,48,.18)),
+   url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=90') center 42%/cover;
+}
+.hero-content { position:relative; z-index:2; color:white; max-width:720px; padding:110px 0; }
+.eyebrow { color:#6da4ff; letter-spacing:4px; font-size:10px; font-weight:700; text-transform:uppercase; }
+.hero h1 { font:600 clamp(48px,7vw,88px)/1.04 'Playfair Display',serif; margin:25px 0; }
+.hero h1 span { color:#a9cbff; font-style:italic; }
+.hero p { max-width:500px; color:#e3eaf5; font-size:14px; line-height:2; }
+.hero-actions { display:flex; gap:14px; flex-wrap:wrap; margin-top:32px; }
+.btn { display:inline-block; border-radius:5px; padding:15px 22px; font-size:12px; font-weight:700; }
+.btn-primary { background:var(--blue); color:white; }
+.btn-light { background:white; color:var(--ink); }
+.hero-note { position:absolute; right:5%; bottom:38px; color:white; font-size:10px; letter-spacing:2px; writing-mode:vertical-rl; }
 
-    header {
-      height: 85px;
-      padding: 0 8%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: white;
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      box-shadow: 0 2px 15px #00000008;
-    }
+.intro { padding:80px 0; text-align:center; }
+.intro h2 { font:600 clamp(32px,4vw,48px) 'Playfair Display',serif; margin:18px auto; max-width:760px; }
+.intro p { color:var(--muted); max-width:620px; margin:auto; line-height:1.9; font-size:13px; }
+.intro-line { width:55px; height:3px; background:var(--blue); margin:25px auto 0; }
 
-    .logo {
-      font-size: 23px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: #087bff;
-    }
+.section { padding:75px 0; }
+.section-heading { display:flex; justify-content:space-between; align-items:end; gap:25px; margin-bottom:35px; }
+.section-heading h2 { font:600 clamp(30px,4vw,43px) 'Playfair Display',serif; margin-top:12px; }
+.section-heading p { color:var(--muted); max-width:340px; font-size:12px; line-height:1.8; }
 
-    .logo span { color: #17233b; }
+.filters { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:27px; }
+.filter {
+  background:white; border:1px solid #dfe7f2; border-radius:30px;
+  padding:10px 17px; color:#52617a; font-size:11px; font-weight:700;
+  cursor:pointer; transition:.2s;
+}
+.filter.active,.filter:hover { background:var(--blue); border-color:var(--blue); color:white; }
 
-    nav { display: flex; gap: 30px; }
+.gallery { display:grid; grid-template-columns:repeat(12,1fr); gap:16px; }
+.photo {
+  position:relative; overflow:hidden; border-radius:7px;
+  background:#e9eef5; min-height:240px;
+}
+.photo:nth-child(1),.photo:nth-child(6) { grid-column:span 7; height:370px; }
+.photo:nth-child(2),.photo:nth-child(5) { grid-column:span 5; height:370px; }
+.photo:nth-child(3),.photo:nth-child(4) { grid-column:span 6; height:300px; }
+.photo img { width:100%; height:100%; object-fit:cover; transition:transform .65s; display:block; }
+.photo:hover img { transform:scale(1.07); }
+.photo::after { content:""; position:absolute; inset:40% 0 0; background:linear-gradient(transparent,#08162c9c); pointer-events:none; }
+.photo-caption { position:absolute; z-index:2; bottom:20px; left:22px; color:white; }
+.photo-caption small { display:block; color:#c9ddff; font-size:9px; letter-spacing:2px; margin-bottom:7px; }
+.photo-caption strong { font:500 22px 'Playfair Display',serif; }
+.photo[hidden] { display:none; }
 
-    nav a {
-      text-decoration: none;
-      color: #35445e;
-      font-size: 14px;
-      font-weight: 600;
-    }
+.about { background:var(--light); }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:65px; align-items:center; }
+.about-image { height:480px; position:relative; }
+.about-image img { width:100%; height:100%; object-fit:cover; border-radius:8px; }
+.about-stamp { position:absolute; bottom:-22px; right:-20px; background:var(--blue); color:white; padding:24px; border-radius:7px; }
+.about-stamp strong { display:block; font:600 27px 'Playfair Display'; }
+.about-stamp small { font-size:9px; letter-spacing:2px; }
+.about-copy h2 { font:600 clamp(34px,4vw,48px) 'Playfair Display'; margin:17px 0; }
+.about-copy p { color:var(--muted); font-size:13px; line-height:2; margin-bottom:18px; }
+.text-link { color:var(--blue); font-size:12px; font-weight:700; }
 
-    nav a:hover { color: #087bff; }
+.services-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:17px; }
+.service {
+  padding:25px 20px; border:1px solid #e8edf5; border-radius:8px;
+  transition:.25s;
+}
+.service:hover { border-color:#b6d0ff; transform:translateY(-5px); box-shadow:0 15px 35px #173d7510; }
+.service-number { color:var(--blue); font-size:12px; font-weight:700; }
+.service h3 { font:600 20px 'Playfair Display'; margin:22px 0 10px; }
+.service p { color:var(--muted); font-size:11px; line-height:1.8; }
 
-    .hero {
-      min-height: 590px;
-      padding: 100px 8%;
-      display: flex;
-      align-items: center;
-      background: linear-gradient(120deg, #edf6ff, #d9ecff);
-    }
+.quote { padding:85px 0; text-align:center; background:#edf4ff; }
+.quote h2 { max-width:850px; margin:18px auto; font:600 clamp(31px,4.5vw,52px) 'Playfair Display'; }
+.quote p { color:var(--muted); font-size:11px; letter-spacing:2px; }
 
-    .hero-content { max-width: 650px; }
+.booking { padding:85px 0; }
+.booking-grid { display:grid; grid-template-columns:.85fr 1.15fr; gap:55px; }
+.booking-copy h2 { font:600 42px 'Playfair Display'; margin:16px 0; }
+.booking-copy p { color:var(--muted); font-size:13px; line-height:1.9; }
+.contact-form { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+.contact-form input,.contact-form select,.contact-form textarea {
+  width:100%; padding:14px; border:1px solid #dfe7f2; border-radius:5px;
+  outline:none; font-size:12px; background:white;
+}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus { border-color:var(--blue); }
+.contact-form textarea { grid-column:1/-1; min-height:110px; resize:vertical; }
+.contact-form button { border:0; cursor:pointer; grid-column:1/-1; }
+footer { padding:30px 0; background:#f4f7fc; text-align:center; color:var(--muted); font-size:11px; line-height:2; }
+footer strong { color:var(--blue); }
 
-    .eyebrow {
-      color: #087bff;
-      font-size: 12px;
-      letter-spacing: 3px;
-      font-weight: bold;
-      margin-bottom: 25px;
-    }
-
-    h1 {
-      font-size: clamp(44px, 6vw, 76px);
-      line-height: 1.08;
-      margin-bottom: 25px;
-    }
-
-    h1 span { color: #087bff; }
-
-    .hero p {
-      max-width: 510px;
-      color: #586b85;
-      font-size: 17px;
-      line-height: 1.8;
-      margin-bottom: 35px;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 16px 28px;
-      background: #087bff;
-      color: white;
-      text-decoration: none;
-      border-radius: 5px;
-      font-weight: bold;
-    }
-
-    .section {
-      padding: 90px 8%;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 45px;
-    }
-
-    .section-heading h2 {
-      font-size: 38px;
-      margin-bottom: 14px;
-    }
-
-    .section-heading p {
-      color: #718096;
-      line-height: 1.7;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .gallery img {
-      width: 100%;
-      height: 300px;
-      object-fit: cover;
-      border-radius: 9px;
-      transition: transform .3s;
-    }
-
-    .gallery img:hover { transform: translateY(-6px); }
-
-    .about {
-      background: #f4f8fd;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 55px;
-      align-items: center;
-    }
-
-    .about img {
-      width: 100%;
-      height: 390px;
-      object-fit: cover;
-      border-radius: 10px;
-    }
-
-    .about h2 {
-      font-size: 38px;
-      margin-bottom: 20px;
-    }
-
-    .about p {
-      color: #65758d;
-      line-height: 1.9;
-      margin-bottom: 25px;
-    }
-
-    .services {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .service {
-      padding: 35px 25px;
-      border: 1px solid #e5edf7;
-      border-radius: 9px;
-      text-align: center;
-    }
-
-    .service .number {
-      color: #087bff;
-      font-size: 30px;
-      font-weight: bold;
-      margin-bottom: 18px;
-    }
-
-    .service h3 { margin-bottom: 13px; }
-
-    .service p {
-      color: #718096;
-      line-height: 1.7;
-      font-size: 14px;
-    }
-
-    .booking {
-      text-align: center;
-      background: #eaf4ff;
-    }
-
-    .booking h2 {
-      font-size: 40px;
-      margin-bottom: 18px;
-    }
-
-    .booking p {
-      color: #65758d;
-      margin-bottom: 30px;
-      line-height: 1.7;
-    }
-
-    footer {
-      padding: 35px 8%;
-      text-align: center;
-      color: #dceaff;
-      background: #152b4a;
-      line-height: 2;
-    }
-
-    footer strong { color: white; }
-
-    @media (max-width: 800px) {
-      header { padding: 0 5%; }
-      nav { gap: 12px; }
-      nav a { font-size: 12px; }
-      .gallery, .services { grid-template-columns: 1fr 1fr; }
-      .about { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 520px) {
-      header { height: auto; padding: 20px 5%; flex-direction: column; gap: 18px; }
-      nav { flex-wrap: wrap; justify-content: center; }
-      .hero { padding: 75px 6%; min-height: 480px; }
-      .section { padding: 65px 6%; }
-      .gallery, .services { grid-template-columns: 1fr; }
-      .gallery img { height: 260px; }
-    }
-  </style>
+@media(max-width:850px) {
+ .about-grid,.booking-grid { grid-template-columns:1fr; }
+ .services-grid { grid-template-columns:repeat(2,1fr); }
+ .section-heading { display:block; }
+ .section-heading p { margin-top:12px; }
+}
+@media(max-width:600px) {
+ .nav-links { gap:12px; }
+ .nav-links a:not(.nav-contact) { display:none; }
+ .hero { min-height:570px; }
+ .hero-content { padding:90px 0; }
+ .gallery { grid-template-columns:1fr 1fr; gap:10px; }
+ .photo:nth-child(n) { grid-column:span 1; height:230px; min-height:0; }
+ .photo:nth-child(1) { grid-column:span 2; height:300px; }
+ .photo-caption { left:12px; bottom:12px; }
+ .photo-caption strong { font-size:16px; }
+ .about-image { height:350px; }
+ .about-stamp { right:-5px; }
+ .services-grid { grid-template-columns:1fr 1fr; }
+ .contact-form { grid-template-columns:1fr; }
+ .contact-form textarea,.contact-form button { grid-column:auto; }
+ .section { padding:60px 0; }
+}
+@media(max-width:390px) {
+ .services-grid { grid-template-columns:1fr; }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">NEXT <span>GENERATION.</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#contact">Contact</a>
+ <div class="container nav">
+  <a class="logo" href="#home">NEXT <span>GENERATION.</span></a>
+  <nav class="nav-links">
+   <a href="#home">Home</a>
+   <a href="#gallery">Portfolio</a>
+   <a href="#about">Our Story</a>
+   <a href="#services">Services</a>
+   <a class="nav-contact" href="#contact">Book a Session</a>
   </nav>
+ </div>
 </header>
 
 <section class="hero" id="home">
+ <div class="hero-image"></div>
+ <div class="container">
   <div class="hero-content">
-    <div class="eyebrow">CREATIVITY THROUGH THE LENS</div>
-    <h1>Every picture<br>tells a <span>story.</span></h1>
-    <p>
-      We capture life's beautiful moments and turn them
-      into timeless memories. Discover photography with
-      creativity, passion and perfection.
-    </p>
-    <a href="#gallery" class="button">Explore Our Gallery →</a>
+   <div class="eyebrow">The art of seeing differently</div>
+   <h1>We don't just<br>take pictures.<br>We capture <span>feelings.</span></h1>
+   <p>Thoughtful photography for life's most meaningful moments. Discover a visual experience built around creativity, emotion and timeless storytelling.</p>
+   <div class="hero-actions">
+    <a href="#gallery" class="btn btn-primary">Explore Our Work ↗</a>
+    <a href="#contact" class="btn btn-light">Book Your Session</a>
+   </div>
   </div>
+ </div>
+ <div class="hero-note">VISUAL STORIES · EST. 2026</div>
+</section>
+
+<section class="intro">
+ <div class="container">
+  <div class="eyebrow">A different perspective</div>
+  <h2>Beautiful stories deserve to be remembered beautifully.</h2>
+  <p>Every frame has a feeling. Every moment has a story. Our photography studio concept brings artistic direction and thoughtful storytelling together to create images worth keeping.</p>
+  <div class="intro-line"></div>
+ </div>
 </section>
 
 <section class="section" id="gallery">
+ <div class="container">
   <div class="section-heading">
-    <div class="eyebrow">OUR PORTFOLIO</div>
-    <h2>Moments Worth Remembering</h2>
-    <p>A collection of stories captured through our lens.</p>
+   <div>
+    <div class="eyebrow">Selected photographs</div>
+    <h2>Stories through our lens.</h2>
+   </div>
+   <p>A visual collection of celebrations, people, places and unforgettable details.</p>
+  </div>
+
+  <div class="filters">
+   <button class="filter active" data-filter="all">All Stories</button>
+   <button class="filter" data-filter="wedding">Weddings</button>
+   <button class="filter" data-filter="portrait">Portraits</button>
+   <button class="filter" data-filter="travel">Travel</button>
+   <button class="filter" data-filter="fashion">Creative</button>
   </div>
 
   <div class="gallery">
-    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800" alt="Portrait photography">
-    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800" alt="Wedding photography">
-    <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800" alt="Landscape photography">
-    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800" alt="Creative portrait">
-    <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800" alt="Photography camera">
-    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800" alt="Travel photography">
+   <article class="photo" data-category="wedding">
+    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85" alt="Wedding celebration">
+    <div class="photo-caption"><small>WEDDING STORY</small><strong>Forever begins here.</strong></div>
+   </article>
+   <article class="photo" data-category="portrait">
+    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85" alt="Editorial portrait">
+    <div class="photo-caption"><small>PORTRAIT</small><strong>Natural beauty.</strong></div>
+   </article>
+   <article class="photo" data-category="travel">
+    <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85" alt="Beautiful landscape">
+    <div class="photo-caption"><small>LANDSCAPE</small><strong>Beyond the horizon.</strong></div>
+   </article>
+   <article class="photo" data-category="fashion">
+    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1000&q=85" alt="Fashion portrait">
+    <div class="photo-caption"><small>CREATIVE</small><strong>Own your style.</strong></div>
+   </article>
+   <article class="photo" data-category="portrait">
+    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=85" alt="Studio portrait">
+    <div class="photo-caption"><small>PORTRAIT</small><strong>Character in focus.</strong></div>
+   </article>
+   <article class="photo" data-category="travel">
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85" alt="Travel photography">
+    <div class="photo-caption"><small>TRAVEL STORY</small><strong>Chasing new views.</strong></div>
+   </article>
   </div>
+ </div>
 </section>
 
 <section class="section about" id="about">
-  <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=1000" alt="Professional photographer with camera">
-
-  <div>
-    <div class="eyebrow">ABOUT OUR STUDIO</div>
-    <h2>Photography Beyond Expectations.</h2>
-    <p>
-      NEXT GENERATION is a creative photography studio
-      concept built around storytelling, artistic vision
-      and beautiful memories.
-    </p>
-    <p>
-      From portraits and weddings to events and creative
-      projects, our goal is to make every moment special.
-    </p>
-    <a href="#contact" class="button">Let's Connect →</a>
+ <div class="container about-grid">
+  <div class="about-image">
+   <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1000&q=85" alt="Photographer working with camera">
+   <div class="about-stamp"><strong>NG.</strong><small>CREATIVE VISION</small></div>
   </div>
+  <div class="about-copy">
+   <div class="eyebrow">Behind the camera</div>
+   <h2>More than photography. A feeling that stays.</h2>
+   <p>NEXT GENERATION is a fictional photography studio concept created to demonstrate a premium photography business website.</p>
+   <p>From intimate portraits to grand celebrations, the concept focuses on presenting a photographer's work through elegant layouts, immersive imagery and a memorable client experience.</p>
+   <a class="text-link" href="#contact">LET'S CREATE YOUR STORY ↗</a>
+  </div>
+ </div>
 </section>
 
 <section class="section" id="services">
+ <div class="container">
   <div class="section-heading">
-    <div class="eyebrow">WHAT WE OFFER</div>
-    <h2>Our Photography Services</h2>
-    <p>Creative photography experiences for every occasion.</p>
+   <div>
+    <div class="eyebrow">What we capture</div>
+    <h2>Our creative services.</h2>
+   </div>
+   <p>Photography experiences designed for people, celebrations, businesses and brands.</p>
   </div>
-
-  <div class="services">
-    <div class="service">
-      <div class="number">01</div>
-      <h3>Portrait Photography</h3>
-      <p>Personal portraits that express your personality and style.</p>
-    </div>
-
-    <div class="service">
-      <div class="number">02</div>
-      <h3>Wedding Photography</h3>
-      <p>Beautiful memories of your most meaningful celebrations.</p>
-    </div>
-
-    <div class="service">
-      <div class="number">03</div>
-      <h3>Event Photography</h3>
-      <p>Special moments and unforgettable event experiences.</p>
-    </div>
+  <div class="services-grid">
+   <article class="service"><span class="service-number">01 / PEOPLE</span><h3>Portrait Photography</h3><p>Personal portraits and expressive images that reveal your personality.</p></article>
+   <article class="service"><span class="service-number">02 / CELEBRATION</span><h3>Wedding Photography</h3><p>Beautiful visual stories from meaningful celebrations and special days.</p></article>
+   <article class="service"><span class="service-number">03 / MOMENTS</span><h3>Event Photography</h3><p>Thoughtful coverage of gatherings, milestones and memorable occasions.</p></article>
+   <article class="service"><span class="service-number">04 / BRAND</span><h3>Fashion & Commercial</h3><p>Creative images for campaigns, products, portfolios and businesses.</p></article>
   </div>
+ </div>
 </section>
 
-<section class="section booking" id="contact">
-  <div class="eyebrow">LET'S CREATE SOMETHING BEAUTIFUL</div>
-  <h2>Have a moment to capture?</h2>
-  <p>Get in touch with our studio to discuss your photography ideas.</p>
-  <a href="mailto:toviktechnogies@gmail.com?subject=Photography%20Studio%20Enquiry" class="button">
-    Contact Our Studio →
-  </a>
+<section class="quote">
+ <div class="container">
+  <div class="eyebrow">The philosophy</div>
+  <h2>"A photograph is the pause button of life. Make every frame count."</h2>
+  <p>SEE THE MOMENT. FEEL THE STORY.</p>
+ </div>
+</section>
+
+<section class="booking" id="contact">
+ <div class="container booking-grid">
+  <div class="booking-copy">
+   <div class="eyebrow">Your story starts here</div>
+   <h2>Let's create something worth remembering.</h2>
+   <p>Planning a wedding, portrait session, event or creative shoot? Send a sample enquiry to experience the booking design.</p>
+  </div>
+  <form class="contact-form" id="bookingForm">
+   <input type="text" placeholder="Your name" required>
+   <input type="email" placeholder="Email address" required>
+   <input type="tel" placeholder="Phone number">
+   <select required>
+    <option value="">Choose photography type</option>
+    <option>Wedding Photography</option>
+    <option>Portrait Photography</option>
+    <option>Event Photography</option>
+    <option>Fashion & Commercial</option>
+   </select>
+   <textarea placeholder="Tell us about your photography requirements..."></textarea>
+   <button type="submit" class="btn btn-primary">Send Sample Enquiry ↗</button>
+  </form>
+ </div>
 </section>
 
 <footer>
+ <div class="container">
   <strong>NEXT GENERATION Photography Studio</strong>
   <p>Capturing moments. Creating memories.</p>
-  <p>Website concept developed by TOVIK Technologies.</p>
+  <p>Demo concept designed by TOVIK Technologies.</p>
   <p>© 2026 NEXT GENERATION. All rights reserved.</p>
+ </div>
 </footer>
 
+<script>
+const filterButtons = document.querySelectorAll('.filter');
+const photos = document.querySelectorAll('.photo');
+
+filterButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    filterButtons.forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+
+    const category = button.dataset.filter;
+    photos.forEach(photo => {
+      photo.hidden = category !== 'all' && photo.dataset.category !== category;
+    });
+  });
+});
+
+document.getElementById('bookingForm').addEventListener('submit', event => {
+  event.preventDefault();
+  alert('Thank you! This is a sample portfolio enquiry. No real booking has been submitted.');
+  event.target.reset();
+});
+</script>
 </body>
 </html>
